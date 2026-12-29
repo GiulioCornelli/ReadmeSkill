@@ -63,6 +63,7 @@ Puoi chiamarla per nome o descrivere quello che ti serve:
 |---|---|
 | Creare o riscrivere | `Scrivi il README di questa repository.` |
 | Avere solo un parere | `Controlla README.md e dimmi cosa sembra scritto da un'AI, senza modificarlo.` |
+| Aggiornare | `Aggiorna il README con le ultime modifiche.` |
 | Accorciare | `Accorcia README.md e sposta i dettagli in docs/.` |
 
 Ecco cosa cambia nel testo. LogSift è un progetto inventato per l'esempio.
@@ -95,10 +96,10 @@ Prima di scrivere, la skill ti chiede:
 - **Logo**: quale mettere sopra il titolo, o se lo aggiungerai in futuro.
 - **Immagini**: quali inserire tra quelle del progetto o quelle che fornisci tu.
 - **Badge**: quali vuoi, quattro al massimo.
-- **Sezioni specifiche**: ne consiglia alcune in base al progetto, e puoi aggiungere le tue.
-- **Sezioni facoltative**: supporto, ringraziamenti, roadmap, contribuire.
+- **Sezioni extra**: ti mostra quelle di base e ti chiede se aggiungerne altre. Puoi scriverle tu o farti consigliare in base al progetto.
+- **Sezioni facoltative**: supporto, roadmap, contribuire.
 
-Se restano dubbi che cambiano la pagina, ti chiede anche quelli. Poi scrive `README.md` in italiano e `README.en.md`
+Se restano dubbi che cambiano la pagina, ti chiede anche quelli. Poi ti mostra la scaletta e, dopo il tuo ok, scrive `README.md` in italiano e `README.en.md`
 in inglese, sempre in questo ordine:
 
 | Parte | Contenuto |
@@ -107,10 +108,13 @@ in inglese, sempre in questo ordine:
 | Descrizione | Un paragrafo di 40-70 parole |
 | Installazione | La strada più semplice per prima, se il progetto si installa |
 | Sezioni centrali | Da una a tre, in base al tipo di progetto: comandi e output per una CLI, codice per una libreria, funzioni e compatibilità per un'app |
-| Sezioni specifiche | Quelle che hai scelto tra i consigli o scritto tu |
+| Sezioni extra | Quelle che hai scelto tra i consigli o scritto tu |
 | Documentazione | Link alle guide, che restano in `docs/` |
 | Sezioni facoltative | Solo quelle che hai scelto |
 | Licenza | Sempre in fondo |
+
+Se il README ha già questo formato, la skill lo aggiorna: ti elenca le parti superate e, dopo il tuo ok, cambia solo quelle in
+entrambe le lingue.
 
 Alla fine riporta cosa ha cambiato, cosa ha deciso da sola, cosa non ha potuto verificare e cosa manca al progetto.
 
@@ -124,19 +128,6 @@ Alla fine riporta cosa ha cambiato, cosa ha deciso da sola, cosa non ha potuto v
 
 [Regole complete della skill](skills/writing-readmes/SKILL.md) ·
 [Segnala un problema](https://github.com/GiulioCornelli/ReadmeSkill/issues)
-
-## Ringraziamenti
-
-L'ordine della pagina e l'intestazione vengono dal README di [colibrì](https://github.com/JustVugg/colibri). Le regole
-nascono dal confronto tra i README di repository molto usate, come [ripgrep](https://github.com/BurntSushi/ripgrep),
-[uv](https://github.com/astral-sh/uv), [Requests](https://github.com/psf/requests) e
-[Flask](https://github.com/pallets/flask), e da questi progetti:
-
-- [standard-readme](https://github.com/RichardLitt/standard-readme): ordine fisso delle sezioni, licenza in fondo
-- [good-readme](https://github.com/evilmartians/agent-skills/blob/HEAD/skills/good-readme/SKILL.md) di Evil Martians: nessun dato inventato
-- [readme-best-practices](https://github.com/Mindrally/skills/blob/HEAD/readme-best-practices/SKILL.md) di Mindrally: parole da evitare
-- [humanizer](https://github.com/blader/humanizer): segni tipici della scrittura AI
-- [ponytail](https://github.com/DietrichGebert/ponytail): niente che non serva
 
 ## Licenza
 

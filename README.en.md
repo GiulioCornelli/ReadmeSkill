@@ -63,6 +63,7 @@ You can call it by name or describe what you need:
 |---|---|
 | Create or rewrite | `Write a README for this repository.` |
 | Get an opinion only | `Review README.md and tell me what sounds AI-generated. Don't edit it.` |
+| Update | `Update the README with the latest changes.` |
 | Shorten | `Shorten README.md and move the details to docs/.` |
 
 This is what changes in the text. LogSift is a project made up for the example.
@@ -95,10 +96,10 @@ Before writing, the skill asks you about:
 - **Logo**: which one goes above the title, or whether you will add it later.
 - **Images**: which ones to include, from the project or provided by you.
 - **Badges**: which ones you want, four at most.
-- **Specific sections**: it suggests some based on the project, and you can add your own.
-- **Optional sections**: support, acknowledgements, roadmap, contributing.
+- **Extra sections**: it shows you the base ones and asks whether to add others. You can write them yourself or ask for suggestions based on the project.
+- **Optional sections**: support, roadmap, contributing.
 
-If open points remain that would change the page, it asks about those too. Then it writes `README.md` in Italian
+If open points remain that would change the page, it asks about those too. Then it shows you the outline and, after your ok, writes `README.md` in Italian
 and `README.en.md` in English, always in this order:
 
 | Part | Content |
@@ -107,10 +108,13 @@ and `README.en.md` in English, always in this order:
 | Description | One paragraph of 40 to 70 words |
 | Install | The easiest route first, if the project can be installed |
 | Main sections | One to three, by kind of project: commands and output for a CLI, code for a library, features and compatibility for an app |
-| Specific sections | The ones you picked from the suggestions or wrote yourself |
+| Extra sections | The ones you picked from the suggestions or wrote yourself |
 | Documentation | Links to the guides, which stay in `docs/` |
 | Optional sections | Only the ones you chose |
 | License | Always last |
+
+If the README already has this format, the skill updates it: it lists the outdated parts and, after your ok, changes only those
+in both languages.
 
 At the end it reports what it changed, what it decided by itself, what it could not verify and what the project is missing.
 
@@ -124,19 +128,6 @@ At the end it reports what it changed, what it decided by itself, what it could 
 
 [Full rules of the skill](skills/writing-readmes/SKILL.md) ·
 [Report a problem](https://github.com/GiulioCornelli/ReadmeSkill/issues)
-
-## Acknowledgements
-
-The page order and the header come from the README of [colibrì](https://github.com/JustVugg/colibri). The rules come from
-comparing the READMEs of widely used repositories, such as [ripgrep](https://github.com/BurntSushi/ripgrep),
-[uv](https://github.com/astral-sh/uv), [Requests](https://github.com/psf/requests) and
-[Flask](https://github.com/pallets/flask), and from these projects:
-
-- [standard-readme](https://github.com/RichardLitt/standard-readme): fixed section order, license last
-- [good-readme](https://github.com/evilmartians/agent-skills/blob/HEAD/skills/good-readme/SKILL.md) by Evil Martians: no invented facts
-- [readme-best-practices](https://github.com/Mindrally/skills/blob/HEAD/readme-best-practices/SKILL.md) by Mindrally: words to avoid
-- [humanizer](https://github.com/blader/humanizer): signs of AI writing
-- [ponytail](https://github.com/DietrichGebert/ponytail): nothing that isn't needed
 
 ## License
 
