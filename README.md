@@ -1,26 +1,34 @@
-<div align="center">
+<!-- Logo: add assets/logo.svg here -->
 
-# ReadmeSkill
+<h1 align="center">ReadmeSkill</h1>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Claude Code: skill](https://img.shields.io/badge/Claude_Code-skill-D97757)](skills/writing-readmes/SKILL.md)
-[![Format: Markdown](https://img.shields.io/badge/format-Markdown-lightgrey)](skills/writing-readmes/SKILL.md)
+<h3 align="center">README chiari, scritti a partire dal codice.</h3>
+<p align="center">Skill per Claude Code. Un solo file Markdown, senza script né dipendenze. Open source.</p>
 
-An agent skill that writes, reviews and shortens READMEs using only facts found in the repository.
+<p align="center">
+  <a href="#installazione"><b>Installazione</b></a> · <a href="#uso">Uso</a> ·
+  <a href="#come-funziona">Come funziona</a> · <a href="#limiti">Limiti</a> ·
+  <a href="#documentazione">Documentazione</a> · <a href="#licenza">Licenza</a>
+</p>
 
-</div>
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licenza MIT"></a>
+  <a href="skills/writing-readmes/SKILL.md"><img src="https://img.shields.io/badge/Claude_Code-skill-D97757" alt="Skill per Claude Code"></a>
+  <a href="skills/writing-readmes/SKILL.md"><img src="https://img.shields.io/badge/format-Markdown-lightgrey" alt="Formato Markdown"></a>
+  <a href="https://github.com/GiulioCornelli/ReadmeSkill/commits/main"><img src="https://img.shields.io/github/last-commit/GiulioCornelli/ReadmeSkill" alt="Data dell'ultimo commit"></a>
+</p>
 
-Agent-written READMEs tend to look alike: emoji in every heading, rows of badges, praise in place of information. With this skill, the agent:
+<p align="center"><sub><b>Italiano</b> · <a href="README.en.md">English</a></sub></p>
 
-- reads the manifest, code, tests and CI config before writing
-- asks which badges you want, four at most, and whether to add images
-- puts what the project does and one real example ahead of the install steps
-- leaves out any section the repository has no content for
-- ends with a report of what it changed, what it could not verify and what is missing, such as a license
+ReadmeSkill insegna a Claude Code a scrivere, riscrivere e accorciare i README. Prima legge il codice, i test e la
+documentazione del progetto, poi ti chiede logo, immagini, badge e sezioni. Ottieni una pagina in italiano e
+una in inglese con la stessa struttura, in cui ogni comando e ogni numero viene dal progetto o da te.
 
-## Install
+## Installazione
 
-The skill is one Markdown file with no scripts or dependencies. For Claude Code:
+Servono Claude Code e `git`.
+
+### Per tutti i progetti
 
 ```sh
 git clone https://github.com/GiulioCornelli/ReadmeSkill.git
@@ -28,100 +36,108 @@ mkdir -p ~/.claude/skills
 cp -r ReadmeSkill/skills/writing-readmes ~/.claude/skills/
 ```
 
-To use it in one project only, copy the folder to `.claude/skills/` inside that project. To update, run `git pull` in the clone and copy the folder again.
+### Per un solo progetto
 
-## Usage
+Dalla cartella del progetto, dopo aver clonato ReadmeSkill accanto:
 
-Open the project in Claude Code and call the skill by name:
+```sh
+mkdir -p .claude/skills
+cp -r ../ReadmeSkill/skills/writing-readmes .claude/skills/
+```
+
+Per aggiornarla, esegui `git pull` nel clone e copia di nuovo la cartella.
+
+Poi apri Claude Code nel progetto che ha bisogno di un README e scrivi:
 
 ```text
 /writing-readmes
 ```
 
-Or describe the task:
+La skill legge il progetto e ti fa alcune domande prima di toccare qualsiasi file.
 
-| Task | Prompt |
+## Uso
+
+Puoi chiamarla per nome o descrivere quello che ti serve:
+
+| Per | Scrivi |
 |---|---|
-| Write or rewrite | `Write a README for this repository.` |
-| Review without editing | `Review README.md and tell me what sounds AI-generated. Don't edit it.` |
-| Shorten | `Shorten README.md and move the reference material to docs/.` |
+| Creare o riscrivere | `Scrivi il README di questa repository.` |
+| Avere solo un parere | `Controlla README.md e dimmi cosa sembra scritto da un'AI, senza modificarlo.` |
+| Accorciare | `Accorcia README.md e sposta i dettagli in docs/.` |
 
-The README is written in the language of the project's existing README or docs.
+Ecco cosa cambia nel testo. LogSift è un progetto inventato per l'esempio.
 
-## Example
-
-LogSift is a made-up project, used here to show the difference.
-
-Before:
+**Prima**
 
 ```markdown
 # 🚀 LogSift
 
-Welcome to LogSift! A powerful, seamless and robust solution for all your log needs.
+Benvenuto in LogSift! Una soluzione potente, innovativa e completa per tutti i tuoi log.
 
-## ✨ Features
-- ⚡ **Blazing fast**: Lightning-fast performance
-- 🔧 **Easy to use**: Simple and intuitive interface
+## ✨ Funzionalità
+- ⚡ **Velocissimo**: prestazioni fulminee
+- 🔧 **Facile da usare**: interfaccia semplice e intuitiva
 ```
 
-After:
+**Dopo**
 
-````markdown
-<div align="center">
+```markdown
+<h1 align="center">logsift</h1>
 
-# logsift
-
-Filter JSON log files by field from the command line.
-
-</div>
-
-```console
-logsift app.log --where level=error --fields time,msg
-2026-03-02T10:14:07Z  connection refused: db-1:5432
+<h3 align="center">Trova la riga di log che ti serve.</h3>
+<p align="center">Filtra file JSON dal terminale, su Linux e macOS. Open source.</p>
 ```
 
-## Install
+## Come funziona
 
-Requires Python 3.11 or later.
+Prima di scrivere, la skill ti chiede:
 
-```sh
-pipx install logsift
-```
-````
+- **Logo**: quale mettere sopra il titolo, o se lo aggiungerai in futuro.
+- **Immagini**: quali inserire tra quelle del progetto o quelle che fornisci tu.
+- **Badge**: quali vuoi, quattro al massimo.
+- **Sezioni specifiche**: ne consiglia alcune in base al progetto, e puoi aggiungere le tue.
+- **Sezioni facoltative**: supporto, ringraziamenti, roadmap, contribuire.
 
-## The structure
+Se restano dubbi che cambiano la pagina, ti chiede anche quelli. Poi scrive `README.md` in italiano e `README.en.md`
+in inglese, sempre in questo ordine:
 
-Sections always appear in this order, and those without content are left out:
+| Parte | Contenuto |
+|---|---|
+| Intestazione | Logo, titolo, frase principale, menu, badge e lingue, tutto centrato |
+| Descrizione | Un paragrafo di 40-70 parole |
+| Installazione | La strada più semplice per prima, se il progetto si installa |
+| Sezioni centrali | Da una a tre, in base al tipo di progetto: comandi e output per una CLI, codice per una libreria, funzioni e compatibilità per un'app |
+| Sezioni specifiche | Quelle che hai scelto tra i consigli o scritto tu |
+| Documentazione | Link alle guide, che restano in `docs/` |
+| Sezioni facoltative | Solo quelle che hai scelto |
+| Licenza | Sempre in fondo |
 
-1. Title, always centered
-2. Badges, the ones you choose, four at most
-3. Description, one sentence under 120 characters
-4. Context: what it is for and how it differs
-5. Proof: code for a library, terminal output for a CLI, a screenshot for an app if you want images, a request and its response for a service
-6. Install
-7. Usage
-8. Documentation
-9. Contributing
-10. License
+Alla fine riporta cosa ha cambiato, cosa ha deciso da sola, cosa non ha potuto verificare e cosa manca al progetto.
 
-The full rules, including the writing style and the final checks, are in [SKILL.md](skills/writing-readmes/SKILL.md).
+## Limiti
 
-## Limitations
+- Le lingue sono solo italiano e inglese, con l'italiano come pagina principale.
+- Non crea loghi, screenshot o diagrammi: usa i file che esistono già.
+- Non è stata ancora misurata su progetti reali, confrontando i README scritti con e senza la skill.
 
-- The skill has not been compared with a baseline on real projects.
-- Its list of stock words to avoid is in English. In other languages the agent applies the same idea by judgment.
-- It does not create logos, screenshots or diagrams.
+## Documentazione
 
-## Credits
+[Regole complete della skill](skills/writing-readmes/SKILL.md) ·
+[Segnala un problema](https://github.com/GiulioCornelli/ReadmeSkill/issues)
 
-The structure comes from comparing the READMEs of popular repositories such as [ripgrep](https://github.com/BurntSushi/ripgrep), [uv](https://github.com/astral-sh/uv), [Requests](https://github.com/psf/requests) and [Flask](https://github.com/pallets/flask). These projects also shaped the rules:
+## Ringraziamenti
 
-- [standard-readme](https://github.com/RichardLitt/standard-readme): section order and description length
-- [good-readme](https://github.com/evilmartians/agent-skills/blob/HEAD/skills/good-readme/SKILL.md) by Evil Martians: benefits first, no invented facts
-- [readme-best-practices](https://github.com/Mindrally/skills/blob/HEAD/readme-best-practices/SKILL.md) by Mindrally: stock words to avoid
-- [humanizer](https://github.com/blader/humanizer): signs of AI writing
-- [ponytail](https://github.com/DietrichGebert/ponytail): nothing that the task does not need
+L'ordine della pagina e l'intestazione vengono dal README di [colibrì](https://github.com/JustVugg/colibri). Le regole
+nascono dal confronto tra i README di repository molto usate, come [ripgrep](https://github.com/BurntSushi/ripgrep),
+[uv](https://github.com/astral-sh/uv), [Requests](https://github.com/psf/requests) e
+[Flask](https://github.com/pallets/flask), e da questi progetti:
 
-## License
+- [standard-readme](https://github.com/RichardLitt/standard-readme): ordine fisso delle sezioni, licenza in fondo
+- [good-readme](https://github.com/evilmartians/agent-skills/blob/HEAD/skills/good-readme/SKILL.md) di Evil Martians: nessun dato inventato
+- [readme-best-practices](https://github.com/Mindrally/skills/blob/HEAD/readme-best-practices/SKILL.md) di Mindrally: parole da evitare
+- [humanizer](https://github.com/blader/humanizer): segni tipici della scrittura AI
+- [ponytail](https://github.com/DietrichGebert/ponytail): niente che non serva
 
-[MIT](LICENSE)
+## Licenza
+
+[MIT](LICENSE), Copyright 2026 GiulioCornelli.

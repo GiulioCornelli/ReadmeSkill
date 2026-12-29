@@ -19,21 +19,28 @@ Every command, number, version, platform and feature comes from the repository o
 
 ## 2. Ask before writing
 
-Ask these four questions together, after reading and before touching any file, then wait. Use the question tool if there is one (`AskUserQuestion` in Claude Code). Build the options from what you found. Ask for a rewrite too. Skip a question only if the user already answered it for this repository.
+Ask in two rounds, after reading and before touching any file, and wait for the answers each time. Use the question tool if there is one (`AskUserQuestion` in Claude Code, up to four questions per round). Build the options from what you found. Ask for a rewrite too. Skip a question only if the user already answered it for this repository.
+
+**First round**
 
 1. **Logo.** Which logo goes above the title? List the logo files found. If there are none, offer: I have one (ask for the file), I will add one later, no logo.
 2. **Images.** Which images go in the page? List the ones found, and offer: none, or images the user will provide (ask for the file and what it shows).
 3. **Badges.** Which ones? Multiple choice, up to four that are true for this repository, each with its exact text: release or version, license, website, CI status, main language, community chat. Say that four is the maximum and that none is fine. If the user picks more, ask which four to keep.
-4. **Optional sections.** Which ones? Multiple choice among those that make sense here: Support (star, bug reports, donation link), Acknowledgements, Roadmap, Contributing.
+4. **Specific sections.** Does the user want sections made for this project, beyond the default and optional ones? Multiple choice: suggest two to four that this repository has real content for, best first, each with its title, what it would contain and the files it comes from. For example: "Permissions" for an app with user roles, "Architecture" for a project with several services, "Data format" for a tool with its own file type. Say that the user can also write their own titles, and that none is fine. If the repository supports fewer than two, suggest what there is and offer "none".
 
-Then ask a second round, only about points that change the page and that the repository leaves open. Typical ones: two possible descriptions of the project, several ways to install and no clear main one, a feature that looks unfinished, no license, a donation link that is missing. Propose an answer for each. Decide small things yourself and list them in the report.
+**Second round**
+
+5. **Optional sections.** Which ones? Multiple choice among those that make sense here: Support (star, bug reports, donation link), Acknowledgements, Roadmap, Contributing.
+6. **Open points.** Up to three, only if they change the page and the repository leaves them open. Typical ones: a section the user asked for that has no content in the repository, two possible descriptions of the project, several ways to install and no clear main one, a feature that looks unfinished, no license, a donation link that is missing. Propose an answer for each. Decide small things yourself and list them in the report.
 
 What to do with the answers:
 
 - **Logo or image chosen:** use it only if the file exists.
 - **Logo to be added later:** put the title at the top and leave this comment above it: `<!-- Logo: add assets/logo.svg here -->`. Mention it in the report.
 - **No logo:** the title at the top, nothing else.
-- **Nobody can answer**, as in an automated run: keep the logo, images and optional sections already in the README and at most four of its badges, add nothing new, and say so in the report.
+- **Specific section chosen:** write it from the repository. For a title the user wrote, look for the content in the repository first and ask the user for what is missing. If the content never arrives, leave the section out and list it in the report.
+- **A question left without an answer:** add nothing new for it, keep what the README already has, and say so in the report.
+- **Nobody can answer**, as in an automated run: keep the logo, images, specific and optional sections already in the README and at most four of its badges, add nothing new, and say so in the report.
 
 For a review without editing, skip this step.
 
@@ -77,9 +84,10 @@ Same elements, same order, all centered. Drop a line only when it has no content
 1. **Description.** No heading, right under the header. One paragraph of two to four sentences, 40 to 70 words: what it is, how it works in plain words, and the consequence for the user.
 2. **Installation.** Always the first section, when the project can be installed. The easiest route comes first. Give each further route or system its own `###` or bold label with one block of commands to paste. State the requirements before the commands, and end with the command that starts the program and what it shows. Put the main image here, if the user chose one. If nothing can be installed, start from the next point.
 3. **Main sections.** One to three, from the table below.
-4. **Documentation.** A compact row or list of links: guide, reference, troubleshooting, bug reports, contributing. Long material lives in `docs/` and is linked.
-5. **Optional sections** the user chose. Acknowledgements say what each project was used for.
-6. **License.** Always last: name, copyright holder, link to the file. Leave it out if the repository has no license, and say so in the report.
+4. **Specific sections** the user chose or wrote, in the order that helps the reader most. One that repeats a main section is merged into it.
+5. **Documentation.** A compact row or list of links: guide, reference, troubleshooting, bug reports, contributing. Long material lives in `docs/` and is linked.
+6. **Optional sections** the user chose. Acknowledgements say what each project was used for.
+7. **License.** Always last: name, copyright holder, link to the file. Leave it out if the repository has no license, and say so in the report.
 
 | Kind | Main sections |
 |---|---|
@@ -138,6 +146,7 @@ These are the only two languages. If the repository has a README in another one,
 
 - The header has its elements in order, centered, and the title is there even with a logo.
 - Four badges or fewer, all chosen by the user. Every image was chosen and its file exists.
+- Every specific and optional section was chosen by the user or was already there, and has real content.
 - The description is one paragraph of 40 to 70 words, and the installation comes right after it.
 - The two files match section by section, and each links to the other.
 - Every menu link matches a heading in the same file. Accents stay in anchors: `## Compatibilità` is `#compatibilità`.
