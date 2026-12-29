@@ -15,12 +15,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <a href="skills/writing-readmes/SKILL.md"><img src="https://img.shields.io/badge/Claude_Code-skill-D97757" alt="Skill for Claude Code"></a>
   <a href="skills/writing-readmes/SKILL.md"><img src="https://img.shields.io/badge/format-Markdown-lightgrey" alt="Markdown format"></a>
-  <a href="https://github.com/GiulioCornelli/ReadmeSkill/commits/main"><img src="https://img.shields.io/github/last-commit/GiulioCornelli/ReadmeSkill" alt="Date of the last commit"></a>
 </p>
 
 <p align="center"><sub><a href="README.md">Italiano</a> · <b>English</b></sub></p>
 
-ReadmeSkill teaches Claude Code to write, rewrite and shorten READMEs. It first reads the project's code, tests and
+ReadmeSkill teaches Claude Code to write, update and shorten READMEs. It first reads the project's code, tests and
 documentation, then asks you about the logo, images, badges and sections. You get one page in Italian and one in
 English with the same structure, where every command and every number comes from the project or from you.
 
@@ -44,6 +43,9 @@ From the project folder, with ReadmeSkill cloned next to it:
 mkdir -p .claude/skills
 cp -r ../ReadmeSkill/skills/writing-readmes .claude/skills/
 ```
+
+Not sure which one to choose? Install it for all projects if you will use it often, for one project if you want to keep it
+inside that repository.
 
 To update it, run `git pull` in the clone and copy the folder again.
 
@@ -94,7 +96,7 @@ Welcome to LogSift! A powerful, innovative and comprehensive solution for all yo
 Before writing, the skill asks you about:
 
 - **Logo**: which one goes above the title, or whether you will add it later.
-- **Images**: which ones to include, from the project or provided by you.
+- **Images**: whether to add new ones and, when the page already has some, whether to move or resize them.
 - **Badges**: which ones you want, four at most.
 - **Extra sections**: it shows you the base ones and asks whether to add others. You can write them yourself or ask for suggestions based on the project.
 - **Optional sections**: support, roadmap, contributing.
@@ -113,8 +115,8 @@ and `README.en.md` in English, always in this order:
 | Optional sections | Only the ones you chose |
 | License | Always last |
 
-If the README already has this format, the skill updates it: it lists the outdated parts and, after your ok, changes only those
-in both languages.
+If the README already has this format, the skill asks the same questions, then lists the changes and, after your ok, edits
+only those parts in both languages.
 
 At the end it reports what it changed, what it decided by itself, what it could not verify and what the project is missing.
 

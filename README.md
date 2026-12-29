@@ -15,12 +15,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licenza MIT"></a>
   <a href="skills/writing-readmes/SKILL.md"><img src="https://img.shields.io/badge/Claude_Code-skill-D97757" alt="Skill per Claude Code"></a>
   <a href="skills/writing-readmes/SKILL.md"><img src="https://img.shields.io/badge/format-Markdown-lightgrey" alt="Formato Markdown"></a>
-  <a href="https://github.com/GiulioCornelli/ReadmeSkill/commits/main"><img src="https://img.shields.io/github/last-commit/GiulioCornelli/ReadmeSkill" alt="Data dell'ultimo commit"></a>
 </p>
 
 <p align="center"><sub><b>Italiano</b> · <a href="README.en.md">English</a></sub></p>
 
-ReadmeSkill insegna a Claude Code a scrivere, riscrivere e accorciare i README. Prima legge il codice, i test e la
+ReadmeSkill insegna a Claude Code a scrivere, aggiornare e accorciare i README. Prima legge il codice, i test e la
 documentazione del progetto, poi ti chiede logo, immagini, badge e sezioni. Ottieni una pagina in italiano e
 una in inglese con la stessa struttura, in cui ogni comando e ogni numero viene dal progetto o da te.
 
@@ -44,6 +43,9 @@ Dalla cartella del progetto, dopo aver clonato ReadmeSkill accanto:
 mkdir -p .claude/skills
 cp -r ../ReadmeSkill/skills/writing-readmes .claude/skills/
 ```
+
+Non sai quale scegliere? Installala per tutti i progetti se la userai spesso, per uno solo se vuoi tenerla dentro quella
+repository.
 
 Per aggiornarla, esegui `git pull` nel clone e copia di nuovo la cartella.
 
@@ -94,7 +96,7 @@ Benvenuto in LogSift! Una soluzione potente, innovativa e completa per tutti i t
 Prima di scrivere, la skill ti chiede:
 
 - **Logo**: quale mettere sopra il titolo, o se lo aggiungerai in futuro.
-- **Immagini**: quali inserire tra quelle del progetto o quelle che fornisci tu.
+- **Immagini**: se vuoi aggiungerne di nuove e, quando nella pagina ce ne sono già, se vuoi spostarle o ridimensionarle.
 - **Badge**: quali vuoi, quattro al massimo.
 - **Sezioni extra**: ti mostra quelle di base e ti chiede se aggiungerne altre. Puoi scriverle tu o farti consigliare in base al progetto.
 - **Sezioni facoltative**: supporto, roadmap, contribuire.
@@ -113,8 +115,8 @@ in inglese, sempre in questo ordine:
 | Sezioni facoltative | Solo quelle che hai scelto |
 | Licenza | Sempre in fondo |
 
-Se il README ha già questo formato, la skill lo aggiorna: ti elenca le parti superate e, dopo il tuo ok, cambia solo quelle in
-entrambe le lingue.
+Se il README ha già questo formato, la skill ti fa le stesse domande, poi ti elenca le modifiche e, dopo il tuo ok, cambia
+solo quelle parti in entrambe le lingue.
 
 Alla fine riporta cosa ha cambiato, cosa ha deciso da sola, cosa non ha potuto verificare e cosa manca al progetto.
 

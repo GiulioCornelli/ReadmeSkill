@@ -28,18 +28,15 @@ Open the images you can, so you describe what they show and not only the file na
 
 ### New page or update
 
-If `README.md` already has the header and section order described below, this is an **update**, unless the user asks to redo the page:
+If `README.md` already has the header and section order described below, this is an **update**, unless the user asks to redo the page. The questions in step 2 are the same in both cases. In an update:
 
-1. Compare each command, version, option, link and feature in it with the repository.
-2. Show the user the list of what is outdated or missing, with the proposed change, and wait for the ok.
+1. Compare each command, version, option, link and feature in the page with the repository.
+2. After the questions, show the list of changes in place of the outline: what the answers change, and what is outdated or missing. Wait for the ok.
 3. Change only those parts, in both languages. If `README.en.md` is missing, create it from the Italian page.
-4. Always ask the two image questions from step 2, new images and image layout. Ask the others only when something new needs them, such as a logo that now exists or a new feature that deserves a section.
-
-Then go to the final check. In every other case, continue with step 2.
 
 ## 2. Ask before writing
 
-Ask in rounds, after reading and before touching any file, and wait for the answers each time. Use the question tool if there is one (`AskUserQuestion` in Claude Code, up to four questions per round). Build the options from what you found. Ask for a rewrite too. Skip a question only if the user already answered it for this repository.
+Ask in rounds, after reading and before touching any file, and wait for the answers each time. Use the question tool if there is one (`AskUserQuestion` in Claude Code, up to four questions per round). Build the options from what you found. Start with the first round every time the skill runs, also for a rewrite or an update, and show what the page has now as the first option. Skip a question only if the user answered it in the request that started this run.
 
 **First round**
 
@@ -51,15 +48,18 @@ Ask in rounds, after reading and before touching any file, and wait for the answ
    - I will write the titles myself
    - no, the base ones are enough
 
+**If the page already has images**
+
+After the first round, whatever the user answered about new images, ask one yes or no question: do you want to move or resize the images already in the page? List them in the question, each with its section and width.
+
+- **Yes:** the second round starts with the images.
+- **No:** they stay as they are, and the second round starts from the suggestions.
+
+If the page has no images, go straight to the second round.
+
 **Second round**
 
-5. **Image layout.** Ask this whether the user added new images or not, every time the page will have at least one image. List them all, old and new, each with its section and width; for a new one, propose both. Multiple choice:
-   - leave them as listed
-   - resize some
-   - move some to another section
-   - replace or remove some
-
-   If the answer does not say which image and how, ask right after, one question per image, with concrete options: widths such as 360, 600 and 900 pixels, or the names of the sections. If the page will have no images, skip this question.
+5. **Images to move or resize**, only after a yes. Ask which section and which width for each image, with concrete options: the names of the sections, and widths such as 360, 600 and 900 pixels. Then go on with the other questions, in a further round if this one is full.
 6. **Suggestions**, only if the user asked for them. Multiple choice: two to four sections that this repository has real content for, best first, each with its title, what it would contain and the files it comes from. For example: "Permissions" for an app with user roles, "Architecture" for a project with several services, "Data format" for a tool with its own file type. Leave out base and optional sections. With more than four good ones, list them all in the message and offer the best four as choices. With none, say so.
 7. **Optional sections.** Which ones? Multiple choice among those that make sense here: Support (star, bug reports, donation link), Roadmap, Contributing.
 8. **Open points.** Up to two, in a further round if this one is full, only if they change the page and the repository leaves them open. Typical ones: a section the user asked for that has no content in the repository, two possible descriptions of the project, several ways to install and no clear main one, a feature that looks unfinished, no license, a donation link that is missing. Propose an answer for each. Decide small things yourself and list them in the report.
@@ -68,7 +68,8 @@ What to do with the answers:
 
 - **Logo or image chosen:** use it only if the file exists.
 - **Image resized:** change the `width` in the page. The image file stays as it is.
-- **Image moved, replaced or removed:** change the page only. Never delete or overwrite an image file. Files that are no longer used go in the report.
+- **Image moved, or replaced or removed at the user's request:** change the page only. Never delete or overwrite an image file. Files that are no longer used go in the report.
+- **New image:** propose its section and width in the outline.
 - **Images the user did not mention:** same place and same width as before.
 - **Logo to be added later:** put the title at the top and leave this comment above it: `<!-- Logo: add assets/logo.svg here -->`. Mention it in the report.
 - **No logo:** the title at the top, nothing else.
