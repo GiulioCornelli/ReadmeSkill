@@ -4,41 +4,6 @@ An agent skill that writes READMEs with a fixed structure and only facts found i
 
 READMEs written by AI agents tend to look alike: emoji in every heading, rows of badges, praise in place of information. This skill makes the agent read the code first, put a description and a real example on the first screen, and leave out any section the project has no content for.
 
-Before:
-
-```markdown
-# 🚀 LogSift
-
-Welcome to LogSift! A powerful, seamless and robust solution for all your log needs.
-
-## ✨ Features
-- ⚡ **Blazing fast**: Lightning-fast performance
-- 🔧 **Easy to use**: Simple and intuitive interface
-```
-
-After:
-
-````markdown
-# logsift
-
-Filter JSON log files by field from the command line.
-
-```console
-logsift app.log --where level=error --fields time,msg
-2026-03-02T10:14:07Z  connection refused: db-1:5432
-```
-
-## Install
-
-Requires Python 3.11 or later.
-
-```sh
-pipx install logsift
-```
-````
-
-LogSift is a made-up project, used here to show the difference.
-
 ## Install
 
 The skill is a single Markdown file with no scripts or dependencies. For Claude Code, run this from the root of this repository:
@@ -73,6 +38,43 @@ Shorten README.md and move the reference material to docs/.
 You can also call the skill by name with `/writing-readmes`.
 
 The README is written in the language the project already uses. At the end, the agent reports what it changed, what it could not verify and what the repository is missing.
+
+## Example
+
+LogSift is a made-up project, used here to show the difference.
+
+Before:
+
+```markdown
+# 🚀 LogSift
+
+Welcome to LogSift! A powerful, seamless and robust solution for all your log needs.
+
+## ✨ Features
+- ⚡ **Blazing fast**: Lightning-fast performance
+- 🔧 **Easy to use**: Simple and intuitive interface
+```
+
+After:
+
+````markdown
+# logsift
+
+Filter JSON log files by field from the command line.
+
+```console
+logsift app.log --where level=error --fields time,msg
+2026-03-02T10:14:07Z  connection refused: db-1:5432
+```
+
+## Install
+
+Requires Python 3.11 or later.
+
+```sh
+pipx install logsift
+```
+````
 
 ## The structure
 
