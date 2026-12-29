@@ -1,43 +1,43 @@
 # ReadmeSkill
 
-An agent skill that writes READMEs with a fixed structure and only facts found in the repository.
+An agent skill that writes, reviews and shortens READMEs using only facts found in the repository.
 
-READMEs written by AI agents tend to look alike: emoji in every heading, rows of badges, praise in place of information. This skill makes the agent read the code first, put a description and a real example on the first screen, and leave out any section the project has no content for.
+Agent-written READMEs tend to look alike: emoji in every heading, rows of badges, praise in place of information. With this skill, the agent:
+
+- reads the manifest, code, tests and CI config before writing
+- puts what the project does and one real example ahead of the install steps
+- leaves out any section the repository has no content for
+- ends with a report of what it changed, what it could not verify and what is missing, such as a license
 
 ## Install
 
-The skill is a single Markdown file with no scripts or dependencies. For Claude Code, run this from the root of this repository:
+The skill is one Markdown file with no scripts or dependencies. For Claude Code:
 
 ```sh
+git clone https://github.com/GiulioCornelli/ReadmeSkill.git
 mkdir -p ~/.claude/skills
-cp -r skills/writing-readmes ~/.claude/skills/
+cp -r ReadmeSkill/skills/writing-readmes ~/.claude/skills/
 ```
 
-To update it, run the same commands again. To use it in one project only, copy the folder to `.claude/skills/` inside that project.
+To use it in one project only, copy the folder to `.claude/skills/` inside that project. To update, run `git pull` in the clone and copy the folder again.
 
 ## Usage
 
-Open the project that needs a README and ask for one:
+Open the project in Claude Code and call the skill by name:
 
 ```text
-Write a README for this repository.
+/writing-readmes
 ```
 
-To get a list of problems without changing the file:
+Or describe the task:
 
-```text
-Review README.md and tell me what sounds AI-generated. Don't edit it.
-```
+| Task | Prompt |
+|---|---|
+| Write or rewrite | `Write a README for this repository.` |
+| Review without editing | `Review README.md and tell me what sounds AI-generated. Don't edit it.` |
+| Shorten | `Shorten README.md and move the reference material to docs/.` |
 
-To shorten a README that has grown too long:
-
-```text
-Shorten README.md and move the reference material to docs/.
-```
-
-You can also call the skill by name with `/writing-readmes`.
-
-The README is written in the language the project already uses. At the end, the agent reports what it changed, what it could not verify and what the repository is missing.
+The README is written in the language of the project's existing README or docs.
 
 ## Example
 
@@ -78,29 +78,25 @@ pipx install logsift
 
 ## The structure
 
-Sections always appear in this order. Those without content are left out.
+Sections always appear in this order, and those without content are left out:
 
-| Section | Rule |
-|---|---|
-| Title | Matches the repository or package name |
-| Badges | Four at most, each showing a live fact |
-| Description | One sentence, under 120 characters |
-| Context | What it is for and how it differs |
-| Proof | One example, chosen by type of project |
-| Install | Requirements, then commands that can be pasted |
-| Usage | The first result, then the most common tasks |
-| Documentation | Links to the reference material |
-| Contributing | How to run the tests, or a link to the guide |
-| License | Name and link |
-
-The proof is code for a library, terminal output for a CLI, a screenshot for an app, and a request with its response for a service.
+1. Title
+2. Badges, four at most, each showing a live fact
+3. Description, one sentence under 120 characters
+4. Context: what it is for and how it differs
+5. Proof: code for a library, terminal output for a CLI, a screenshot for an app, a request and its response for a service
+6. Install
+7. Usage
+8. Documentation
+9. Contributing
+10. License
 
 The full rules, including the writing style and the final checks, are in [SKILL.md](skills/writing-readmes/SKILL.md).
 
 ## Limitations
 
-- The skill is new and has not been compared with a baseline on real projects.
-- Its list of stock words is in English. For other languages the agent has to apply the same idea by judgment.
+- The skill has not been compared with a baseline on real projects.
+- Its list of stock words to avoid is in English. In other languages the agent applies the same idea by judgment.
 - It does not create logos, screenshots or diagrams.
 
 ## Credits
