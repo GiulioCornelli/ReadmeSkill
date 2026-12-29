@@ -1,6 +1,8 @@
 ---
 name: writing-readmes
 description: Use when creating, rewriting, translating, reviewing or shortening a README.md for any repository, or when a README looks AI-generated, bloated, template-like, full of emoji or badges, or does not say what the project does.
+metadata:
+  version: "1.0.0"
 ---
 
 # Writing READMEs
