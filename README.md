@@ -1,10 +1,19 @@
+<div align="center">
+
 # ReadmeSkill
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Claude Code: skill](https://img.shields.io/badge/Claude_Code-skill-D97757)](skills/writing-readmes/SKILL.md)
+[![Format: Markdown](https://img.shields.io/badge/format-Markdown-lightgrey)](skills/writing-readmes/SKILL.md)
+
 An agent skill that writes, reviews and shortens READMEs using only facts found in the repository.
+
+</div>
 
 Agent-written READMEs tend to look alike: emoji in every heading, rows of badges, praise in place of information. With this skill, the agent:
 
 - reads the manifest, code, tests and CI config before writing
+- asks which badges you want, four at most, and whether to add images
 - puts what the project does and one real example ahead of the install steps
 - leaves out any section the repository has no content for
 - ends with a report of what it changed, what it could not verify and what is missing, such as a license
@@ -58,9 +67,13 @@ Welcome to LogSift! A powerful, seamless and robust solution for all your log ne
 After:
 
 ````markdown
+<div align="center">
+
 # logsift
 
 Filter JSON log files by field from the command line.
+
+</div>
 
 ```console
 logsift app.log --where level=error --fields time,msg
@@ -80,11 +93,11 @@ pipx install logsift
 
 Sections always appear in this order, and those without content are left out:
 
-1. Title
-2. Badges, four at most, each showing a live fact
+1. Title, always centered
+2. Badges, the ones you choose, four at most
 3. Description, one sentence under 120 characters
 4. Context: what it is for and how it differs
-5. Proof: code for a library, terminal output for a CLI, a screenshot for an app, a request and its response for a service
+5. Proof: code for a library, terminal output for a CLI, a screenshot for an app if you want images, a request and its response for a service
 6. Install
 7. Usage
 8. Documentation

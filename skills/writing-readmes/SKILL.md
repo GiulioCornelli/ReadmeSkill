@@ -23,12 +23,28 @@ Then write down, for yourself:
 
 Every command, number, version, platform and feature in the README comes from the repository or from the user. When something essential is missing, ask the user. When something optional is missing, leave its section out and mention it in your report.
 
-Keep correct content from an existing README, especially setup quirks, warnings, credits, sponsors and links. Keep headings that other pages link to.
+Keep correct content from an existing README, especially setup quirks, warnings, credits, sponsors and links. Keep headings that other pages link to. Existing badges and images are candidates for the questions below; the user decides which stay.
 
-## 2. Write the core, in this order
+## 2. Ask about badges and images
 
-1. **Title.** `# name`, matching the repository or package. A logo goes above it only if the file already exists.
-2. **Badges.** Zero to four, on one row, each showing a live fact: CI status, published version, license. A new project with no CI and no release has none.
+After reading the repository and before writing or editing the file, ask the user both questions in one message, then wait for the answers. Use the question tool if there is one (`AskUserQuestion` in Claude Code). Ask for a rewrite too, even when the README already has badges or images. Skip a question only when the user has already answered it in this conversation.
+
+1. **Which badges do you want?** Multiple choice. Offer up to four that are true for this repository, best first, each with its exact text: version, license, CI status, main language or framework. Existing badges count as candidates. Say that the maximum is four and that none is a valid answer.
+2. **Do you want images?** Offer the options that apply:
+   - no images
+   - images already in the repository, listed by path
+   - images the user will provide: ask for the file and what it shows
+
+If the user picks more than four badges, ask which four to keep. Add an image only when its file exists; if the user will send it later, leave it out and list it in the report.
+
+If nobody can answer, as in an automated run, use no new images and only badges that are already in the README, four at most, and say so in the report.
+
+For a review without editing, skip this step.
+
+## 3. Write the core, in this order
+
+1. **Title.** Always centered, matching the repository or package name. The logo, if the user chose one, goes above it.
+2. **Badges.** The ones the user chose, on one row. Four is the maximum for the whole file, counting badges that were already there.
 3. **Description.** One sentence, under 120 characters, with a concrete noun for what the thing is. It also works as the GitHub description.
 4. **Context.** One short paragraph, or three to five bullets, on what it is for and how it differs. Include it when the description leaves that open.
 5. **Proof.** One item, chosen by kind.
@@ -38,11 +54,25 @@ Keep correct content from an existing README, especially setup quirks, warnings,
 9. **Contributing.** How to run the tests, or a link to `CONTRIBUTING.md`.
 10. **License.** Name and link, last section. It exists only if the repository has a license.
 
+Items 1 to 3 form the header, centered with this block. The blank lines inside it are required, or GitHub shows the Markdown as plain text:
+
+```markdown
+<div align="center">
+
+# name
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+One-sentence description.
+
+</div>
+```
+
 | Kind | Proof |
 |---|---|
 | Library | 4 to 10 lines of code with the result in a comment |
-| CLI | A real command and its real output, or a terminal screenshot |
-| App | A screenshot |
+| CLI | A real command and its real output |
+| App | A screenshot if the user chose images, otherwise the main tasks it handles |
 | Service | One request and its response |
 | Agent skill or plugin | A prompt and what changes, before and after |
 | Performance tool | A benchmark with a link to how it was measured |
@@ -54,7 +84,7 @@ Add another section only when the repository has content for it: configuration, 
 
 Add a table of contents when the file is over about 200 lines. When one section grows past a screen, move it to a docs file and link it.
 
-## 3. Write plainly
+## 4. Write plainly
 
 Write in the language of the existing README or docs. If there are none, ask or use the language of the user.
 
@@ -83,9 +113,13 @@ Welcome to LogSift! A powerful, seamless and robust solution for all your log ne
 **After**
 
 ````markdown
+<div align="center">
+
 # logsift
 
 Filter JSON log files by field from the command line.
+
+</div>
 
 ```console
 logsift app.log --where level=error --fields time,msg
@@ -101,8 +135,11 @@ pipx install logsift
 ```
 ````
 
-## 4. Check before finishing
+## 5. Check before finishing
 
+- Count the badges in the whole file: four or fewer, all chosen by the user.
+- The title is inside the centered header, with the blank lines in place.
+- Every image was chosen by the user and its file exists.
 - Read only the first screen: what it is, who it is for and one proof are all there.
 - Trace each claim to a file or to something the user said. Remove what you can't trace.
 - Compare each command, flag and path with the code. Run a command only if it is safe and the user agreed; otherwise report it as not run.
